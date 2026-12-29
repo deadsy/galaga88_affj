@@ -1,0 +1,11 @@
+# Host build of the emulator core: the ns1host harness (see the top-level Makefile).
+cmake_minimum_required(VERSION 3.13)
+project(ns1host C)
+set(CMAKE_C_STANDARD 11)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+set(CORE ${CMAKE_CURRENT_LIST_DIR}/../core)
+add_executable(ns1host main.c ${CORE}/ns1.c ${CORE}/ns1_video.c ${CORE}/m6809.c ${CORE}/hd63701.c ${CORE}/ym2151.c ${CORE}/cus30.c)
+target_include_directories(ns1host PRIVATE ${CORE})
+target_compile_options(ns1host PRIVATE -Wall -Wextra -Werror)

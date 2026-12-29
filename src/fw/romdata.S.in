@@ -1,0 +1,6 @@
+// The ROM blob (tools/mkroms.py), linked into flash.
+	.section .rodata.rom_blob, "a"
+	.balign 4096
+	.global rom_blob
+rom_blob:
+	.incbin "@ROM_BLOB@"

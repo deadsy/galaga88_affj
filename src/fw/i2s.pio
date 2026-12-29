@@ -1,0 +1,21 @@
+; I2S output, 16-bit stereo: one 32-bit word per frame (left in the high
+; half), MSB first. Side set: bit 0 BCLK, bit 1 LRCLK (WS). Data changes on
+; the falling edge of BCLK and is sampled on the rising edge; WS changes one
+; bit before the MSB. Two PIO cycles per bit: clock the SM at 64 x fs.
+; (The program is pico-extras' audio_i2s.)
+
+.program i2s16
+.side_set 2
+
+bitloop1:
+    out pins, 1       side 0b10
+    jmp x-- bitloop1  side 0b11
+    out pins, 1       side 0b00
+    set x, 14         side 0b01
+
+bitloop0:
+    out pins, 1       side 0b00
+    jmp x-- bitloop0  side 0b01
+    out pins, 1       side 0b10
+public entry_point:
+    set x, 14         side 0b11
