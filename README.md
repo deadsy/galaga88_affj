@@ -4,6 +4,12 @@ Galaga '88 (Namco, 1987) on the Adafruit Fruit Jam (RP2350B): an emulation of th
 Namco System 1 arcade board running the original ROMs, with DVI video, I2S audio and
 USB controllers. See `docs/spec.md` for the goals and `CLAUDE.md` for the layout.
 
+| Title | Gameplay |
+|---|---|
+| ![Title screen](docs/images/title.png) | ![Gameplay](docs/images/gameplay.png) |
+
+*The Fruit Jam's DVI output, captured over HDMI on the lab rig (640x480).*
+
     make            # firmware: build/galaga88.uf2 (needs ~/personal/picox)
     make host       # Linux harness: build/host/ns1host
 
