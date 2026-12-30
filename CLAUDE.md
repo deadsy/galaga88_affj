@@ -36,10 +36,10 @@ clk_sys 360 MHz at 1.40 V (multiple of 12 MHz for PIO-USB); clk_hstx 126 MHz fro
 
 ## Lab
 
-The AFFJ is carnot target `affj` on tm6 (`~/work/carnot/docs/agent_guide.md`: allocate, keepalive, release). Console format and commands: `docs/console.md` (`press coin`, `stats`, `bench`, ...). The usb_client service can stand in for a HID keyboard (profile `desktop`); it cannot emulate an XInput pad.
+The AFFJ is carnot target `affj` on tm6 (`~/work/carnot/docs/agent_guide.md`: allocate, keepalive, release). Console format and commands: `docs/console.md` (`press coin`, `stats`, `bench`, ...). The usb_client service can stand in for a HID keyboard (profile `desktop`) or an F310 in XInput mode (profile `f310`: `usb_client_cli.py xinput tap back`, `xinput state --lx -32768`, `xinput received` for the LED message).
 
 ## Known gaps
 
-- XInput driver untested with a real F310 (no lab stand-in).
+- XInput driver checked against carnot's emulated F310 (2026-12-29: mount, LED 1, coin from Back / LB, Start, stick, A), not yet against a real F310 (the emulated pad lacks the real one's vendor 0x21 descriptor, which this driver ignores).
 - MCU EEPROM (settings/high scores) is not saved to flash.
 - Rendering is per frame from a vblank snapshot (like MAME), not per scanline.
