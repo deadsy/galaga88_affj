@@ -171,7 +171,8 @@ void audio_write(const int16_t *s, int n) {
 			dropped += (uint32_t)(n - i);
 			break;
 		}
-		ring[wpos & (RING - 1)] = ((uint32_t)(uint16_t)s[2 * i] << 16) | (uint16_t)s[2 * i + 1];
+		// the DAC plays the high half on the right output (see i2s.pio)
+		ring[wpos & (RING - 1)] = ((uint32_t)(uint16_t)s[2 * i + 1] << 16) | (uint16_t)s[2 * i];
 		wpos++;
 		q++;
 	}
